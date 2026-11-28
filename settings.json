@@ -89,6 +89,15 @@
     "calmDefault": false
   },
   {
+    "id": "search-videos",
+    "name": "Open searches on Videos",
+    "hint": "Results open on the Videos filter",
+    "hides": "Turns every search to YouTube's Videos filter, so results keep scrolling instead of loading over and over past hidden Shorts. Click All for channels and playlists.",
+    "group": "Search",
+    "type": "switch",
+    "calmDefault": false
+  },
+  {
     "id": "explore",
     "name": "Hide Explore and Trending",
     "hint": "And Playables, from the menu",
