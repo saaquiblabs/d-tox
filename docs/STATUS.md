@@ -124,7 +124,20 @@ finished: 32 questions, all answered by Najmush on 2026-11-18. **Read `CONTEXT.m
 research ✅ → grill ✅ → spec ✅ (#16) → tickets ✅ (#18–#28) → build: #18 ✅ (PR #30), #26 ✅ (live), #19 ✅ (PR #34), #20 ✅ (PR #36), #24 ✅ (PR #37), #27 live (PRs #39–#41, polish left), #21 ✅ (PR #42), #23 Intention Page B ✅ (PR #43), #23 popup ✅ (PR #44), #22 closed (picks recorded), #46 wide player ✅ (PR #47), #25 Release Gate in review, #57 Skip Shorts in search in review, rest next →
 prototypes of the popup, Intention Page and product page (seen running before anything is picked).
 
-## Next step: #57 Skip Shorts in search, PR waiting on Najmush's merge
+## Next step: v2.1.0 upload (Najmush), then date the changelog
+
+**v2.1.0 prepared (2026-11-29, branch `release/2.1.0`).** #57 merged (PR #58). Version 2.1.0;
+`/changelog` entry (no date, "Coming soon"); `CHANGELOG.md` 2.1.0 unreleased; product page says
+eleven switches (heading, popup mock, comparison row and title, footer v2.1.0; the Release Gate
+line stays v2.0.0, that's when it was measured); listing text in `docs/release.md` lists the new
+switch. Zip `extension/release/d-tox-2.1.0.zip`, 29.5 KB, sha256 `79d84722…`. Site verify 100
+everywhere. Store screenshots not re-rendered (the `5-popup` one still shows 10 switches;
+optional, `site/scripts/store-assets.mjs` captures live YouTube and is heavy on the CPU).
+Two popup theme/audit tests timed out in the last full run while the Mac was busy (they passed
+in the runs before); rerun them alone when the Mac is idle:
+`cd extension && npx playwright test tests/popup.spec.ts -g "theme"`.
+
+## Earlier: #57 Skip Shorts in search (merged, PR #58)
 
 **#57 (2026-11-28/29, branch `search-videos-only`).** Najmush: search on All "becomes unbearable"
 with D-Tox on: one or two videos, a 2–3 s load, again, then "No more results". Cause, measured

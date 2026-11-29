@@ -130,7 +130,7 @@ It starts calm, from the first install:
 • Recommendations beside the video are hidden, and the video grows into the room
 • Autoplay is off
 
-Ten switches, each named for what it does:
+Eleven switches, each named for what it does:
 • Home page: ask me first, Subscriptions, or YouTube's feed
 • Hide recommendations
 • Hide end screens
@@ -139,6 +139,7 @@ Ten switches, each named for what it does:
 • Hide Shorts
 • Play Shorts as videos
 • Clean up search
+• Skip Shorts in search
 • Hide Explore and Trending
 • Hide the notifications bell
 
