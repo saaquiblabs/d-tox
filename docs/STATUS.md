@@ -124,7 +124,9 @@ finished: 32 questions, all answered by Najmush on 2026-11-18. **Read `CONTEXT.m
 research ✅ → grill ✅ → spec ✅ (#16) → tickets ✅ (#18–#28) → build: #18 ✅ (PR #30), #26 ✅ (live), #19 ✅ (PR #34), #20 ✅ (PR #36), #24 ✅ (PR #37), #27 live (PRs #39–#41, polish left), #21 ✅ (PR #42), #23 Intention Page B ✅ (PR #43), #23 popup ✅ (PR #44), #22 closed (picks recorded), #46 wide player ✅ (PR #47), #25 Release Gate in review, #57 Skip Shorts in search in review, rest next →
 prototypes of the popup, Intention Page and product page (seen running before anything is picked).
 
-## Next step: v2.1.0 upload (Najmush), then date the changelog
+## Next step: v2.1.0 in review, then publish and date the changelog
+
+**Submitted for review 2026-11-29, 17:20 IST** (Najmush), auto-publish off. Listing text updated (eleven switches). On approval: Najmush clicks Publish, then one PR dates `/changelog` and `CHANGELOG.md`, GitHub release `v2.1.0` with the zip.
 
 **v2.1.0 prepared (2026-11-29, branch `release/2.1.0`).** #57 merged (PR #58). Version 2.1.0;
 `/changelog` entry (no date, "Coming soon"); `CHANGELOG.md` 2.1.0 unreleased; product page says
