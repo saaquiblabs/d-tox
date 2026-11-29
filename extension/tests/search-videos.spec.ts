@@ -1,4 +1,4 @@
-// Open searches on Videos (#57): a search with no filter opens on YouTube's Videos filter, both when
+// Skip Shorts in search (#57): a search with no filter opens on YouTube's Videos filter, both when
 // its address is loaded and when YouTube moves to it itself (history.pushState), and clicking
 // the All chip there opens the same search with no filter.
 import { search } from './cases';

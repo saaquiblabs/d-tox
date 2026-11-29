@@ -1,6 +1,6 @@
 # Status
 
-Last updated: 2026-11-21 (IST), 22:45. Each session overwrites this at handoff.
+Last updated: 2026-11-29 (IST). Each session overwrites this at handoff.
 
 ## Where we are
 
@@ -121,10 +121,28 @@ finished: 32 questions, all answered by Najmush on 2026-11-18. **Read `CONTEXT.m
 
 ## Pipeline
 
-research ✅ → grill ✅ → spec ✅ (#16) → tickets ✅ (#18–#28) → build: #18 ✅ (PR #30), #26 ✅ (live), #19 ✅ (PR #34), #20 ✅ (PR #36), #24 ✅ (PR #37), #27 live (PRs #39–#41, polish left), #21 ✅ (PR #42), #23 Intention Page B ✅ (PR #43), #23 popup ✅ (PR #44), #22 closed (picks recorded), #46 wide player ✅ (PR #47), #25 Release Gate in review, rest next →
+research ✅ → grill ✅ → spec ✅ (#16) → tickets ✅ (#18–#28) → build: #18 ✅ (PR #30), #26 ✅ (live), #19 ✅ (PR #34), #20 ✅ (PR #36), #24 ✅ (PR #37), #27 live (PRs #39–#41, polish left), #21 ✅ (PR #42), #23 Intention Page B ✅ (PR #43), #23 popup ✅ (PR #44), #22 closed (picks recorded), #46 wide player ✅ (PR #47), #25 Release Gate in review, #57 Skip Shorts in search in review, rest next →
 prototypes of the popup, Intention Page and product page (seen running before anything is picked).
 
-## Next step: #27 polish (branch `feat/27-polish`), waiting on Najmush's look
+## Next step: #57 Skip Shorts in search, PR waiting on Najmush's merge
+
+**#57 (2026-11-28/29, branch `search-videos-only`).** Najmush: search on All "becomes unbearable"
+with D-Tox on: one or two videos, a 2–3 s load, again, then "No more results". Cause, measured
+live: past the first screen, All is mostly Shorts shelves; hidden, each batch adds ~0px, so
+YouTube's spinner stays in view and it loads batch after batch (11–26 fetches, 5–18 videos) until
+its run ends. The Videos filter was unaffected. Fix: a new switch, **Skip Shorts in search**
+(`search-videos`, Search, off by default): a search with no `sp` opens on YouTube's video filter
+(`sp=EgIQAQ==`, the Filters panel's Type: Video, not the Videos chip), by cancelling the push
+`navigate` ~12 ms before YouTube's fetch, then one page load. On: 6 fetches, ~140 videos, never
+"No more results". YouTube still highlights the All chip (chips are per-search tokens, not in
+the address); clicking it opens the search with an empty `sp` (= no filter). Reload/Back/Forward
+are left alone. Prior art: none (RYS has none, Unhook closed). Najmush tried it in Helium: "very
+smooth now", and the filter found more than the Videos chip. Renamed from "Open searches on
+Videos" because the highlighted All made it look off; switch names may now start with "Skip".
+**Product page still says "Ten switches"** (v2.0.0 as published): change it to eleven, with this
+switch in `SETTINGS`/`ICONS` of `index.astro` and `/changelog`, in the release that ships it.
+
+## Earlier: #27 polish (branch `feat/27-polish`), waiting on Najmush's look
 
 **#28 closed 2026-11-21.** v2.0.0 approved 19:22 IST and published the same evening; the store
 page shows 2.0.0. Changelog dated (PR #53), GitHub release `v2.0.0` with the reviewed zip

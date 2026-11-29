@@ -98,7 +98,7 @@ function redirectShort() {
   if (id && loaded && current.enabled && current['shorts-redirect'] === true) location.replace('/watch?v=' + id);
 }
 
-// Open searches on Videos (#57): a search opens on YouTube's own Videos filter (sp=EgIQAQ==), which
+// Skip Shorts in search (#57): a search opens on YouTube's own Videos filter (sp=EgIQAQ==), which
 // is what YouTube's Videos chip asks for. On All, the results past the first screen are mostly
 // Shorts shelves; with those hidden, each batch adds next to nothing, so YouTube's spinner stays
 // on screen and it loads batch after batch, then runs out. Only a search with no filter of its
