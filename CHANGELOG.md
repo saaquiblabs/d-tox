@@ -5,7 +5,7 @@ All notable changes to D-Tox will be documented in this file.
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [2.1.0] - unreleased
 
 ### Added
 - **Skip Shorts in search** (`search-videos`, Search, off by default, #57). With Shorts hidden,

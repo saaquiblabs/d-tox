@@ -4,7 +4,7 @@
 // tokens with every page (components/Header, Footer, styles/site.css); its head mirrors Base.astro.
 // Assets: public/shots (captures, WebP), public/feed (the Home scene's feed), public/logo, public/fonts.
 // Numbers: the Release Gate of 2026-11-20 (checks/results/release-gate-2026-11-20T1525.json) and the
-// v2.0.0 build. The feed and the before/after shots are fiction (scripts/capture-shots.mjs).
+// v2.1.0 build. The feed and the before/after shots are fiction (scripts/capture-shots.mjs).
 import "../styles/site.css";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
@@ -419,7 +419,7 @@ html[data-solo=after] .yt .q .box{border-color:#3ea6ff;box-shadow:0 0 0 3px rgb(
 const tick = () => new Promise((r) => setTimeout(r, 0));
 async function build() {
 const SOLO = new URLSearchParams(location.search).get('yt'); if (SOLO) document.documentElement.dataset.solo = SOLO;
-// Copy of ../../settings.json (2026-11-19), with the page's own short hints and names.
+// Copy of ../../settings.json (2026-11-29), with the page's own short hints and names.
 const SETTINGS = [
   {id:'home',name:'Home page',group:'Home',calm:true,hint:'Asks what you’re here for'},
   {id:'recommendations',name:'Hide recommendations',group:'Videos',calm:true,hint:'The column beside the video'},
@@ -429,6 +429,7 @@ const SETTINGS = [
   {id:'shorts',name:'Hide Shorts',group:'Shorts',calm:true,hint:'Shelves, tab and menu link'},
   {id:'shorts-redirect',name:'Play Shorts as videos',group:'Shorts',calm:false,hint:'No swipe feed: the normal player'},
   {id:'search-clean-up',name:'Clean up search',group:'Search',calm:false,hint:'No shelves between results'},
+  {id:'search-videos',name:'Skip Shorts in search',group:'Search',calm:false,hint:'Smooth scrolling, videos only'},
   {id:'explore',name:'Hide Explore and Trending',group:'Everywhere',calm:false,hint:'And Playables, from the menu'},
   {id:'bell',name:'Hide the notifications bell',group:'Everywhere',calm:false,hint:'And its red count'},
 ];
@@ -441,6 +442,7 @@ const ICONS = {
   shorts:'<path d="M14 3 6.5 13H12l-2 8 7.5-10H12z"/>',
   'shorts-redirect':'<rect x="3" y="6" width="10" height="12" rx="2"/><path d="M16 12h5M18.5 9.5 21 12l-2.5 2.5"/>',
   'search-clean-up':'<circle cx="10.5" cy="10.5" r="6"/><path d="m20 20-5-5"/>',
+  'search-videos':'<circle cx="10.5" cy="10.5" r="6"/><path d="m20 20-5-5M9 8v5l4-2.5z"/>',
   explore:'<circle cx="12" cy="12" r="8.5"/><path d="m15.5 8.5-2 5-5 2 2-5z"/>',
   bell:'<path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 1.5h-15zM10 20.5a2 2 0 0 0 4 0"/>',
 };
@@ -490,13 +492,13 @@ mainEl.insertAdjacentHTML('beforeend', `<div class="show" id="see">
 
 `); await tick();
 mainEl.insertAdjacentHTML('beforeend', `<section class="pad" id="settings"><div class="wrap wide">
-  <div class="story-h"><h2>Ten switches. <em>Four already on.</em></h2><p class="lead" style="max-width:24rem">Each one hides a single thing. Scroll, and watch it go.</p></div>
+  <div class="story-h"><h2>Eleven switches. <em>Four already on.</em></h2><p class="lead" style="max-width:24rem">Each one hides a single thing. Scroll, and watch it go.</p></div>
   <div class="story">
     <div class="steps"><span class="bar"></span>${STEPS.map((s, i) => `<div class="step" data-i="${i}"><span class="kick">0${i + 1} · ${s.g}</span><h3>${s.h}</h3><p>${s.p}</p><div class="mini frame"><div class="shot">${img(s.k, 'after')}</div></div></div>`).join('')}</div>
     <div class="pin"><div class="stage">
       <figure class="frame sframe">${tb('home', true)}<div class="shot">${img('home', 'before', 'b')}${img('home', 'after', 'a')}<div class="spot"><span class="sweep"></span><b></b></div></div></figure>
       <div class="pop" role="dialog" aria-label="D-Tox popup"></div>
-      <div class="below"><div class="cnt"><b>4</b><span>of 10 switches on</span><div class="ticks">${'<i></i>'.repeat(10)}</div></div><span class="tip">Click the D-Tox icon to try it</span></div>
+      <div class="below"><div class="cnt"><b>4</b><span>of 11 switches on</span><div class="ticks">${'<i></i>'.repeat(11)}</div></div><span class="tip">Click the D-Tox icon to try it</span></div>
     </div></div>
   </div>
 </div></section>
@@ -539,14 +541,14 @@ const VS = [
   ['Code', 'Open (MIT)', 'Closed', 'Open (MPL-2.0)', [0, 2]],
   ['Price', 'Free, all of it', 'Free', 'Free; most options paid', [0, 1]],
   ['Autoplay off', 'Free, on from install', 'Free', 'Paid', [0, 1]],
-  ['Switches', '10, four on from install', '23', '15 free, 80+ paid', [1, 2]],
+  ['Switches', '11, four on from install', '23', '15 free, 80+ paid', [1, 2]],
   ['Schedule and lock', '—', '—', 'Paid', [2]],
   ['Other browsers', 'Chrome', 'Firefox, Edge, Android via Firefox', 'Firefox', [1]],
   ['Embedded videos', '—', 'Yes', 'Paid, one option', [1]],
   ['People using it', '16, just launched', '1,000,000 · 4.9★', '10,000 · 3.3★', [1]],
 ];
 mainEl.insertAdjacentHTML('beforeend', `<section class="pad" id="compare"><div class="wrap">
-  <h2>Not the most switches. <em>The right ten.</em></h2>
+  <h2>Not the most switches. <em>The right eleven.</em></h2>
   <p class="lead sub">Others hand you a panel to set. <span style="white-space:nowrap">D-Tox</span> starts calm the moment it’s installed, and all of it is free. Unhook reaches more browsers and more people; it’s good too.</p>
   <table class="vs"><thead><tr><td></td><th scope="col" class="me"><img src=\"${m}" alt="">D-Tox</th><th scope="col">Unhook</th><th scope="col">RYS</th></tr></thead>
     <tbody>${VS.map(([k, ...r]) => `<tr><th scope="row">${k}</th>${r.slice(0, 3).map((v, i) => `<td class="${i === 0 ? 'me' : ''}${r[3].includes(i) ? ' win' : ''}">${v}</td>`).join('')}</tr>`).join('')}</tbody></table>
@@ -615,12 +617,12 @@ fetch('/shots/regions.json').then(r => r.json()).catch(() => ({})).then(REG => {
   const popDraw = () => {
     const n = count();
     pop.innerHTML = `<div class="hd"><span class="brand"><img src=\"${m}" alt="">D-Tox</span><span class="sw" role="switch" aria-checked="true" aria-label="D-Tox on"></span></div>
-      <div class="meter"><p><b>${n}</b>of 10 on</p><div class="ticks">${Array.from({ length: 10 }, (_, i) => `<i class="${i < n ? 'on' : ''}"></i>`).join('')}</div></div>
+      <div class="meter"><p><b>${n}</b>of 11 on</p><div class="ticks">${Array.from({ length: 11 }, (_, i) => `<i class="${i < n ? 'on' : ''}"></i>`).join('')}</div></div>
       <nav role="tablist">${GROUPS.map(g => `<button role="tab" data-t="${g}" aria-selected="${g === tab}">${g}${inG(g).some(s => on[s.id]) ? '<i></i>' : ''}</button>`).join('')}</nav>
       <div class="list">${inG(tab).map(s => s.id === 'home'
         ? `<div class="row on${hit.has('home') ? ' hit' : ''}"><span class="ic">${svg(ICONS.home)}</span><span class="nm">Home<small>${s.hint}</small></span><span class="seg"><span class="on">Ask first</span><span>Subs</span><span>Feed</span></span></div>`
         : `<div class="row${on[s.id] ? ' on' : ''}${hit.has(s.id) ? ' hit' : ''}"><span class="ic">${svg(ICONS[s.id])}</span><span class="nm">${esc(s.name)}<small>${esc(s.hint)}</small></span><button class="sw" role="switch" data-s="${s.id}" aria-checked="${on[s.id]}" aria-label="${esc(s.name)}"></button></div>`).join('')}</div>
-      <div class="ft"><span>Privacy</span><span>What’s new</span><span>Sponsor</span><span>v2.0.0</span></div>`;
+      <div class="ft"><span>Privacy</span><span>What’s new</span><span>Sponsor</span><span>v2.1.0</span></div>`;
   };
   // flip one switch in place (no redraw), so its thumb slides and its icon lights
   const flip = id => { on[id] = true; hit.add(id);

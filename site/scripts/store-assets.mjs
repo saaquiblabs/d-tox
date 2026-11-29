@@ -163,7 +163,7 @@ h1{font:400 44px/1 'Instrument Serif',serif;letter-spacing:-.01em;text-align:cen
     ['2-search', pair('Search, <em>without the Shorts.</em>', 'search')],
     ['3-home', one('Home asks what <em>you came for.</em>', 'home-after')],
     ['4-comments', pair('Comments, <em>only if you want them.</em>', 'comments')],
-    ['5-popup', one('Ten switches. <em>Four on from the start.</em>', 'popup-backdrop', popup)],
+    ['5-popup', one('Eleven switches. <em>Four on from the start.</em>', 'popup-backdrop', popup)],
   ];
   const b = await chromium.launch();
   const page = await b.newPage({ deviceScaleFactor: 1 });
