@@ -5,6 +5,17 @@ All notable changes to D-Tox will be documented in this file.
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+- **Skip Shorts in search** (`search-videos`, Search, off by default, #57). With Shorts hidden,
+  YouTube's All results past the first screen are mostly hidden Shorts shelves, so each batch adds
+  next to nothing and YouTube loads batch after batch, then runs out. The switch opens a search
+  with no filter of its own on YouTube's video filter (`sp=EgIQAQ==`), cancelling the push
+  `navigate` before YouTube fetches All. YouTube still marks the All chip; clicking it opens the
+  search with an empty `sp` (no filter). Measured live: 6 fetches and ~140 videos in the same
+  scroll, against 11–19 fetches and 8–18 videos.
+
 ## [2.0.0] - 2026-11-21
 
 Rebuilt from scratch as a Saaquib Labs product. The full story, in plain words, is on

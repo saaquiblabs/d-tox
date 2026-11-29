@@ -136,6 +136,7 @@ export const cases: Record<string, Case> = {
       'ytd-search ytd-item-section-renderer > #contents > yt-lockup-view-model',
     ],
   },
+  'search-videos': { ...search, spec: 'search-videos.spec.ts' },
   explore: {
     ...gaming,
     // The menu's Explore section, found by its YouTube Music link: the address, so it holds in Hindi too.

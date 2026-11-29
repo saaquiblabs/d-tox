@@ -28,7 +28,7 @@ test('every Setting in settings.json has the agreed shape', () => {
     expect(s.hint, 'hint: a few words under the name in the popup').toMatch(/^[^\n.]{1,34}$/);
     // A switch's name says what it does when on, so "on" can't read as "show it" (Najmush,
     // 2026-11-19: "Recommendations" switched on read as wanting to see them).
-    if (s.type === 'switch') expect(s.name, 'a switch is named for what it does').toMatch(/^(Hide|Stop|Play|Clean up) /);
+    if (s.type === 'switch') expect(s.name, 'a switch is named for what it does').toMatch(/^(Hide|Stop|Play|Clean up|Skip) /);
     expect(groups).toContain(s.group);
     expect(['switch', 'choice']).toContain(s.type);
     if (s.type === 'switch') expect(typeof s.calmDefault).toBe('boolean');

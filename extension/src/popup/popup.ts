@@ -25,6 +25,7 @@ const icons: Record<string, string> = {
   shorts: '<path d="M14 3 6.5 13H12l-2 8 7.5-10H12z"/>',
   'shorts-redirect': '<rect x="3" y="6" width="10" height="12" rx="2"/><path d="M16 12h5M18.5 9.5 21 12l-2.5 2.5"/>',
   'search-clean-up': '<circle cx="10.5" cy="10.5" r="6"/><path d="m20 20-5-5"/>',
+  'search-videos': '<circle cx="10.5" cy="10.5" r="6"/><path d="m20 20-5-5M9 8v5l4-2.5z"/>',
   explore: '<circle cx="12" cy="12" r="8.5"/><path d="m15.5 8.5-2 5-5 2 2-5z"/>',
   bell: '<path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 1.5h-15zM10 20.5a2 2 0 0 0 4 0"/>',
   intention: '<path d="M12 20V5M6.5 10.5 12 5l5.5 5.5"/>',

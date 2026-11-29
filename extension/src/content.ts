@@ -1,7 +1,7 @@
 // Copies Settings from chrome.storage.sync onto <html> as data-dtox-* attributes, then follows
 // storage changes so the popup applies live. hide.css does the hiding (ADR 0001). What CSS can't
-// do is below: the Intention Page's element, Autoplay off and the two redirects (Shorts, Home on
-// Subscriptions). They listen to YouTube's own events. No timers, no observers.
+// do is below: the Intention Page's element, Autoplay off and the redirects (Shorts, Home on
+// Subscriptions, searches on Videos). They listen to YouTube's own events. No timers, no observers.
 type Values = Record<string, boolean | string>;
 
 const defaults: Values = { enabled: true, ...__DTOX_CALM_DEFAULT__ };
@@ -98,6 +98,52 @@ function redirectShort() {
   if (id && loaded && current.enabled && current['shorts-redirect'] === true) location.replace('/watch?v=' + id);
 }
 
+// Skip Shorts in search (#57): a search opens on YouTube's own Videos filter (sp=EgIQAQ==), which
+// is what YouTube's Videos chip asks for. On All, the results past the first screen are mostly
+// Shorts shelves; with those hidden, each batch adds next to nothing, so YouTube's spinner stays
+// on screen and it loads batch after batch, then runs out. Only a search with no filter of its
+// own (no sp). Every way into a search (Enter, the button, a suggestion, a link) reaches the
+// 'navigate' event before YouTube fetches results, so cancelling it there and loading the Videos
+// address costs one page load and no wasted All results.
+// YouTube's chips change results without changing the address, and with sp in the address it
+// still marks its first chip, All, as picked, so clicking All did nothing: here it opens the
+// search with an empty sp, which YouTube treats as no filter and this leaves alone.
+const on = () => loaded && current.enabled && current['search-videos'] === true;
+function videosOnly(href: string) {
+  if (!on()) return;
+  const url = new URL(href);
+  if (url.pathname !== '/results' || url.searchParams.has('sp') || !url.searchParams.get('search_query')) return;
+  url.searchParams.set('sp', 'EgIQAQ==');
+  return url.href;
+}
+
+document.addEventListener(
+  'click',
+  (e) => {
+    if (!on() || location.pathname !== '/results') return;
+    const url = new URL(location.href);
+    // YouTube rewrites the filter in the address encoded twice (EgIQAQ%253D%253D).
+    if (!/^EgIQAQ(==|%3D%3D|%253D%253D)$/.test(url.searchParams.get('sp') ?? '')) return;
+    const chip = (e.target as Element).closest('ytd-search yt-chip-cloud-chip-renderer');
+    if (!chip || chip !== document.querySelector('ytd-search yt-chip-cloud-chip-renderer')) return;
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    url.searchParams.set('sp', '');
+    location.assign(url.href);
+  },
+  true,
+);
+
+navigation.addEventListener('navigate', (e) => {
+  // Only a new entry: YouTube rewrites the current address itself (replaceState), as it does when
+  // it drops the empty sp after All, and Back, Forward and reload are the Learner's own.
+  if (e.navigationType !== 'push' || !e.cancelable) return;
+  const to = videosOnly(e.destination.url);
+  if (!to) return;
+  e.preventDefault();
+  location.assign(to);
+});
+
 navigation.addEventListener('currententrychange', () => {
   redirectShort();
   home(false);
@@ -107,6 +153,11 @@ chrome.storage.sync.get(defaults).then((stored) => {
   current = { ...defaults, ...(stored as Values) };
   loaded = true;
   apply();
+  // A search's address loaded directly (the address bar, another site): replace it while loading.
+  // Not on reload, Back or Forward: that page may be All, picked by the Learner.
+  const videos = videosOnly(location.href);
+  const fresh = (performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined)?.type === 'navigate';
+  if (videos && fresh) location.replace(videos);
   autoplayOff();
   redirectShort();
   home();
