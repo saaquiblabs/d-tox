@@ -108,7 +108,7 @@ export const cases: Record<string, Case> = {
     distractions: [
       'ytd-search ytd-video-renderer:has(a#thumbnail[href^="/shorts/"])',
       'ytd-search grid-shelf-view-model:has(a[href^="/shorts/"])',
-      'ytd-mini-guide-entry-renderer a[title="Shorts"]',
+      'ytd-mini-guide-entry-renderer > a[href="/shorts/"]',
     ],
     // Real results are lockups; in this saved page every ytd-video-renderer is a Short.
     keeps: ['ytd-search ytd-item-section-renderer > #contents > yt-lockup-view-model', 'ytd-mini-guide-entry-renderer a[href="/"]'],
@@ -120,10 +120,10 @@ export const cases: Record<string, Case> = {
       },
       {
         ...channelShorts,
-        distractions: ['ytd-browse ytd-rich-grid-renderer:has(a[href^="/shorts/"])', 'ytd-mini-guide-entry-renderer a[title="Shorts"]'],
+        distractions: ['ytd-browse ytd-rich-grid-renderer:has(a[href^="/shorts/"])', 'ytd-mini-guide-entry-renderer > a[href="/shorts/"]'],
         keeps: ['ytd-browse #page-header', 'ytd-mini-guide-entry-renderer a[href="/"]'],
       },
-      { ...short, distractions: ['ytd-mini-guide-entry-renderer a[title="Shorts"]'], keeps: ['ytd-shorts ytd-reel-video-renderer'] },
+      { ...short, distractions: ['ytd-mini-guide-entry-renderer > a[href="/shorts/"]'], keeps: ['ytd-shorts ytd-reel-video-renderer'] },
     ],
   },
   'shorts-redirect': { ...short, spec: 'shorts-redirect.spec.ts' },
